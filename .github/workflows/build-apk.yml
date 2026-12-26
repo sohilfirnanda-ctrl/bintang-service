@@ -1,0 +1,47 @@
+# Membuat file APK otomatis di server GitHub setiap kali kode diunggah.
+name: Buat APK
+
+on:
+  push:
+    paths: ['mobile/**', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.4'
+
+      - name: Siapkan folder Android
+        run: |
+          flutter create --org com.bintangservice --project-name bintang_service --platforms android .
+          dart run tool/siapkan_android.dart
+
+      - name: Buat APK
+        run: |
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk Bintang-Service.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Bintang-Service-APK
+          path: mobile/Bintang-Service.apk
+
+      - name: Periksa kode dan jalankan pengujian
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test

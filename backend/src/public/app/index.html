@@ -1551,7 +1551,7 @@ HALAMAN.booking = async function () {
       ${judulSeksi('2 · Layanan', `<span>${st.layanan.size} dipilih</span>`)}
       <div class="chips" id="katbar">${KATEGORI.map(([k, e]) => {
         const n = layanans.filter(l => l.kategori === k && st.layanan.has(l.id)).length;
-        return `<button class="chip ${st.kat === k ? 'on' : ''}" data-kat="${esc(k)}">${e} ${esc(k)}${n ? ` · ${n}` : ''}</button>`; }).join('')}</div>
+        return `<button class="chip ${st.kat === k ? 'on' : ''}" data-kat="${esc(k)}">${ikon(e, 17)} ${esc(k)}${n ? ` · ${n}` : ''}</button>`; }).join('')}</div>
       <div style="height:10px"></div>
       ${grp(layanans.filter(l => l.kategori === st.kat).map(l => row({ ikon: ikonLayanan(l.nama), emo: true, judul: esc(l.nama), sub: `${rupiah(l.harga)} · ± ${durasi(l.estimasi_menit)}`,
         kanan: `<span class="tick ${st.layanan.has(l.id) ? 'on' : ''}">${ikon('check', 14, 3)}</span>`, attr: `data-lay="${l.id}" style="cursor:pointer"` })).join(''))}

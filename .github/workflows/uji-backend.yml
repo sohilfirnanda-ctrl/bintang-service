@@ -1,0 +1,36 @@
+# Menjalankan uji otomatis backend setiap kali kode diunggah.
+name: Uji Backend
+
+on:
+  push:
+    paths: ['backend/**', '.github/workflows/uji-backend.yml']
+  workflow_dispatch:
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, gd, zip
+          tools: composer
+
+      - name: Siapkan Laravel
+        run: |
+          composer create-project laravel/laravel laravel "13.*" --prefer-dist --no-interaction
+          cp -r src/. laravel/
+          cd laravel
+          cp .env.example .env
+          php artisan key:generate --force
+
+      - name: Jalankan uji otomatis
+        run: |
+          cd laravel
+          php vendor/bin/phpunit --testsuite=Feature --testdox

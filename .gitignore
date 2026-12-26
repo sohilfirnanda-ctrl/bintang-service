@@ -1,0 +1,21 @@
+# Laravel hasil setup (dibuat ulang oleh 1-SETUP.bat)
+/backend/laravel/
+.env
+*.sqlite
+/cadangan*/
+
+# Flutter
+.dart_tool/
+build/
+/mobile/android/
+/mobile_native/android/
+/mobile_native/ios/
+.flutter-plugins-dependencies
+
+# Sistem dan editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.log
